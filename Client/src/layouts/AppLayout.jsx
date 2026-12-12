@@ -9,6 +9,7 @@ const NAV = {
     ['/requests/new', 'New Request', '➕'],
     ['/requests', 'My Requests', '📄'],
     ['/history', 'Request History', '🕘'],
+    ['/files', 'Files', '📁'],
     ['/notifications', 'Notifications', '🔔'],
     ['/profile', 'Profile Settings', '👤']
   ],
@@ -18,6 +19,7 @@ const NAV = {
     ['/admin/history', 'Request History', '🕘'],
     ['/admin/document-types', 'Document Types', '🗂️'],
     ['/admin/classification', 'Classification', '🤖'],
+    ['/admin/files', 'Files', '📁'],
     ['/admin/students', 'Students', '🎓']
   ]
 };

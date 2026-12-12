@@ -2,6 +2,8 @@ import { useState } from 'react';
 import api, { errMsg } from '../services/api';
 import { useAuth } from '../context/AuthContext.jsx';
 import Alert from '../components/Alert.jsx';
+import PasswordInput from '../components/PasswordInput.jsx';
+import CourseSelect from '../components/CourseSelect.jsx';
 
 export default function Profile() {
   const { user, setUser } = useAuth();
@@ -36,7 +38,7 @@ export default function Profile() {
           <label>Last name<input value={f.last_name} onChange={(e) => setF({ ...f, last_name: e.target.value })} /></label>
           <label>Student ID<input value={user.student_id || ''} disabled /></label>
           <label>Email<input value={user.email} disabled /></label>
-          <label>Course<input value={f.course} onChange={(e) => setF({ ...f, course: e.target.value })} /></label>
+          <label>Course<CourseSelect value={f.course} onChange={(e) => setF({ ...f, course: e.target.value })} /></label>
           <label>Year level<input value={f.year_level} onChange={(e) => setF({ ...f, year_level: e.target.value })} /></label>
           <label>Phone<input value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></label>
         </div>
@@ -45,10 +47,10 @@ export default function Profile() {
       <form className="card" onSubmit={changePw}>
         <h2>Change password</h2><Alert msg={pwMsg} />
         <div className="grid-2">
-          <label>Current password<input type="password" value={pw.current_password} onChange={(e) => setPw({ ...pw, current_password: e.target.value })} /></label>
+          <label>Current password<PasswordInput value={pw.current_password} onChange={(e) => setPw({ ...pw, current_password: e.target.value })} /></label>
           <span />
-          <label>New password<input type="password" value={pw.new_password} onChange={(e) => setPw({ ...pw, new_password: e.target.value })} /></label>
-          <label>Confirm new password<input type="password" value={pw.confirm} onChange={(e) => setPw({ ...pw, confirm: e.target.value })} /></label>
+          <label>New password<PasswordInput value={pw.new_password} onChange={(e) => setPw({ ...pw, new_password: e.target.value })} /></label>
+          <label>Confirm new password<PasswordInput value={pw.confirm} onChange={(e) => setPw({ ...pw, confirm: e.target.value })} /></label>
         </div>
         <div className="actions"><button className="btn btn-primary">Update password</button></div>
       </form>

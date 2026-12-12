@@ -22,6 +22,7 @@ app.use('/api/requests', require('./routes/requests'));
 app.use('/api/classifications', require('./routes/classifications'));
 app.use('/api/notifications', require('./routes/notifications'));
 app.use('/api/students', require('./routes/students'));
+app.use('/api/files', require('./routes/files'));
 
 app.use(notFound);
 app.use(errorHandler);

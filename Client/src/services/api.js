@@ -32,5 +32,33 @@ export async function downloadDocument(id, name) {
   a.click();
   URL.revokeObjectURL(url);
 }
+function saveBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
+export async function downloadSharedFile(id, name) {
+  const res = await api.get(`/files/${id}/download`, { responseType: 'blob' });
+  saveBlob(res.data, name);
+}
+
+/** Opens PDFs, images and text files in a new tab (the request needs the auth header, so we go through a blob). */
+export async function viewSharedFile(id) {
+  const tab = window.open('', '_blank'); // open synchronously so popup blockers allow it
+  try {
+    const res = await api.get(`/files/${id}/download`, { params: { inline: 1 }, responseType: 'blob' });
+    const url = URL.createObjectURL(res.data);
+    if (tab) tab.location.href = url; else window.location.href = url;
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (e) {
+    if (tab) tab.close();
+    throw e;
+  }
+}
+
+export const canPreview = (mime) => ['application/pdf', 'image/jpeg', 'image/png', 'text/plain'].includes(mime);
 export default api;

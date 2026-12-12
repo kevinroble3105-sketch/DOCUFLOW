@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { errMsg } from '../services/api';
 import Alert from '../components/Alert.jsx';
+import PasswordInput from '../components/PasswordInput.jsx';
 
 export default function Login({ portal = 'student' }) {
   const { user, login } = useAuth();
@@ -34,7 +35,7 @@ export default function Login({ portal = 'student' }) {
         <p className="muted">{isAdmin ? 'Sign in to the registrar dashboard.' : 'Sign in to request and track your school documents.'}</p>
         <Alert msg={msg} />
         <label>Email<input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" /></label>
-        <label>Password<input type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} autoComplete="current-password" /></label>
+        <label>Password<PasswordInput value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} autoComplete="current-password" /></label>
         <button className="btn btn-primary btn-block" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
         <p className="auth-foot">
           {isAdmin ? <Link to="/login">Student login</Link> : <>No account? <Link to="/register">Register</Link> · <Link to="/admin/login">Admin login</Link></>}

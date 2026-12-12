@@ -4,6 +4,7 @@ import api, { errMsg } from '../services/api';
 import { useAuth } from '../context/AuthContext.jsx';
 import { fmtDate } from '../services/format';
 import Alert from '../components/Alert.jsx';
+import CourseSelect from '../components/CourseSelect.jsx';
 
 export default function SubmitRequest() {
   const { user } = useAuth();
@@ -62,11 +63,11 @@ export default function SubmitRequest() {
           <label>Name<input value={`${user.first_name} ${user.last_name}`} disabled /></label>
           <label>Submission date<input value={fmtDate(new Date())} disabled /></label>
           <label>Student ID *<input value={f.student_id_number} onChange={set('student_id_number')} /></label>
-          <label>Course *<input value={f.course} onChange={set('course')} /></label>
+          <label>Course *<CourseSelect value={f.course} onChange={set('course')} /></label>
           <label>Year level *
             <select value={f.year_level} onChange={set('year_level')}>
               <option value="">Select…</option>
-              {['1st Year', '2nd Year', '3rd Year', '4th Year', '5th Year'].map((y) => <option key={y}>{y}</option>)}
+              {['1st Year', '2nd Year', '3rd Year', '4th Year'].map((y) => <option key={y}>{y}</option>)}
             </select>
           </label>
           <label>Purpose of request *<input value={f.purpose} onChange={set('purpose')} placeholder="e.g. Scholarship application" maxLength={255} /></label>

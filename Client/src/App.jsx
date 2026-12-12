@@ -14,6 +14,8 @@ import AdminDashboard from './pages/admin/AdminDashboard.jsx';
 import DocumentTypes from './pages/admin/DocumentTypes.jsx';
 import Classification from './pages/admin/Classification.jsx';
 import Students from './pages/admin/Students.jsx';
+import Files from './pages/Files.jsx';
+import AdminFiles from './pages/admin/Files.jsx';
 
 function Home() {
   const { user, loading } = useAuth();
@@ -36,6 +38,7 @@ export default function App() {
           <Route path="/requests" element={<RequestList openOnly />} />
           <Route path="/requests/:id" element={<RequestDetails />} />
           <Route path="/history" element={<RequestList />} />
+          <Route path="/files" element={<Files />} />
           <Route path="/notifications" element={<Notifications />} />
           <Route path="/profile" element={<Profile />} />
         </Route>
@@ -50,6 +53,7 @@ export default function App() {
           <Route path="/admin/document-types" element={<DocumentTypes />} />
           <Route path="/admin/classification" element={<Classification />} />
           <Route path="/admin/students" element={<Students />} />
+          <Route path="/admin/files" element={<AdminFiles />} />
         </Route>
       </Route>
 

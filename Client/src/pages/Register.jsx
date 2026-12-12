@@ -3,8 +3,10 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { errMsg } from '../services/api';
 import Alert from '../components/Alert.jsx';
+import CourseSelect from '../components/CourseSelect.jsx';
+import PasswordInput from '../components/PasswordInput.jsx';
 
-const YEARS = ['1st Year', '2nd Year', '3rd Year', '4th Year', '5th Year'];
+const YEARS = ['1st Year', '2nd Year', '3rd Year', '4th Year'];
 
 export default function Register() {
   const { user, register } = useAuth();
@@ -45,7 +47,7 @@ export default function Register() {
           <label>Last name *<input value={f.last_name} onChange={set('last_name')} /></label>
           <label>Student ID *<input value={f.student_id} onChange={set('student_id')} placeholder="2023-00123" /></label>
           <label>Phone<input value={f.phone} onChange={set('phone')} /></label>
-          <label>Course *<input value={f.course} onChange={set('course')} placeholder="BS Information Technology" /></label>
+          <label>Course *<CourseSelect value={f.course} onChange={set('course')} /></label>
           <label>Year level *
             <select value={f.year_level} onChange={set('year_level')}>
               <option value="">Select…</option>
@@ -55,8 +57,8 @@ export default function Register() {
         </div>
         <label>Email *<input type="email" value={f.email} onChange={set('email')} /></label>
         <div className="grid-2">
-          <label>Password *<input type="password" value={f.password} onChange={set('password')} autoComplete="new-password" /></label>
-          <label>Confirm password *<input type="password" value={f.confirm} onChange={set('confirm')} autoComplete="new-password" /></label>
+          <label>Password *<PasswordInput value={f.password} onChange={set('password')} autoComplete="new-password" /></label>
+          <label>Confirm password *<PasswordInput value={f.confirm} onChange={set('confirm')} autoComplete="new-password" /></label>
         </div>
         <button className="btn btn-primary btn-block" disabled={busy}>{busy ? 'Creating…' : 'Create account'}</button>
         <p className="auth-foot">Already registered? <Link to="/login">Sign in</Link></p>
