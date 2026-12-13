@@ -21,7 +21,7 @@ export function AuthProvider({ children }) {
     setUser(res.data.data.user);
     return res.data.data.user;
   };
-  const login = async (email, password, portal) => store(await api.post('/auth/login', { email, password, portal }));
+  const login = async (email, password) => store(await api.post('/auth/login', { email, password }));
   const register = async (form) => store(await api.post('/auth/register', form));
   const logout = () => { localStorage.removeItem('docuflow_token'); setUser(null); };
 

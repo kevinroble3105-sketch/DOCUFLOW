@@ -20,8 +20,7 @@ router.post('/register', [
 
 router.post('/login', [
   body('email').trim().isEmail().withMessage('Valid email is required.').normalizeEmail(),
-  body('password').notEmpty().withMessage('Password is required.'),
-  body('portal').optional().isIn(['student', 'admin'])
+  body('password').notEmpty().withMessage('Password is required.')
 ], validate, c.login);
 
 router.get('/me', authenticate, c.me);

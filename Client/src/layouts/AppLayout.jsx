@@ -42,7 +42,7 @@ export default function AppLayout() {
     return () => clearInterval(t);
   }, [isAdmin, loc.pathname]);
 
-  const signOut = () => { logout(); nav(isAdmin ? '/admin/login' : '/login'); };
+  const signOut = () => { logout(); nav('/login'); };
 
   return (
     <div className="app">

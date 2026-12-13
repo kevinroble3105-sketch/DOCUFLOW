@@ -26,12 +26,11 @@ exports.register = asyncHandler(async (req, res) => {
 });
 
 exports.login = asyncHandler(async (req, res) => {
-  const { email, password, portal } = req.body; // portal: 'admin' | 'student' (optional)
+  const { email, password } = req.body;
   const [rows] = await pool.query('SELECT * FROM users WHERE email = ?', [email]);
   const user = rows[0];
   if (!user || !(await bcrypt.compare(password, user.password_hash))) throw new ApiError(401, 'Invalid email or password.');
   if (!user.is_active) throw new ApiError(403, 'Your account has been deactivated.');
-  if (portal && portal !== user.role) throw new ApiError(403, `This account cannot sign in to the ${portal} portal.`);
   res.json({ success: true, message: 'Login successful.', data: { token: sign(user), user: publicUser(user) } });
 });
 
