@@ -38,7 +38,7 @@ export default function Login({ portal = 'student' }) {
         <label>Password<PasswordInput value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} autoComplete="current-password" /></label>
         <button className="btn btn-primary btn-block" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
         <p className="auth-foot">
-          {isAdmin ? <Link to="/login">Student login</Link> : <>No account? <Link to="/register">Register</Link> · <Link to="/admin/login">Admin login</Link></>}
+          {isAdmin ? <Link to="/login">Student login</Link> : <>No account? <Link to="/register">Register</Link> </>}
         </p>
       </form>
     </div>
