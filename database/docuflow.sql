@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS notifications (
   CONSTRAINT fk_notif_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   CONSTRAINT fk_notif_req FOREIGN KEY (request_id) REFERENCES document_requests(id) ON DELETE CASCADE,
   INDEX idx_notif_user_read (user_id, is_read)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB; //
 
 CREATE TABLE IF NOT EXISTS uploaded_documents (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
