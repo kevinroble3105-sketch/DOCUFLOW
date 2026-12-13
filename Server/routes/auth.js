@@ -36,5 +36,5 @@ router.put('/password', authenticate, [
   body('new_password').isLength({ min: 8 }).matches(/[A-Za-z]/).matches(/\d/)
     .withMessage('New password must be 8+ characters with a letter and a number.')
 ], validate, c.changePassword);
-
+//
 module.exports = router;
