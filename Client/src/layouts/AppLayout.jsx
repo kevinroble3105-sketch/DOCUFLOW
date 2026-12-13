@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate, Link } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import api from '../services/api';
 
@@ -62,9 +62,6 @@ export default function AppLayout() {
         <header className="topbar">
           <button className="menu-btn" onClick={() => setOpen(true)} aria-label="Open menu">☰</button>
           <div className="spacer" />
-          {!isAdmin && (
-            <Link to="/notifications" className="bell" aria-label="Notifications">🔔{unread > 0 && <span className="count">{unread}</span>}</Link>
-          )}
           <div className="who">
             <strong>{user.first_name} {user.last_name}</strong>
             <small>{isAdmin ? 'Administrator' : user.student_id}</small>

@@ -23,10 +23,9 @@ export default function Dashboard() {
     <>
       <div className="page-head">
         <div><h1>Hello, {user.first_name} 👋</h1><p className="muted">Here is an overview of your document requests.</p></div>
-        <Link to="/requests/new" className="btn btn-primary">+ New request</Link>
       </div>
       <div className="cards">{cards.map(([l, n]) => <div className="card stat" key={l}><span>{l}</span><strong>{n}</strong></div>)}</div>
-//
+
       {latest && (
         <div className="card">
           <h2>Latest request: {latest.document_type}</h2>

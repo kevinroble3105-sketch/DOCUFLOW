@@ -2,10 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api, { errMsg } from '../services/api';
 import { useAuth } from '../context/AuthContext.jsx';
-import { fmtDate, STATUSES, OPEN_STATUSES } from '../services/format';
+import { fmtDate, OPEN_STATUSES } from '../services/format';
 import StatusBadge from '../components/StatusBadge.jsx';
 import Pagination from '../components/Pagination.jsx';
 import Alert from '../components/Alert.jsx';
+
+const CLOSED_STATUSES = ['Completed', 'Rejected'];
 
 /**
  * Shared list page.
@@ -27,7 +29,7 @@ export default function RequestList({ openOnly = false }) {
     setLoading(true);
     try {
       const params = Object.fromEntries(Object.entries(f).filter(([, v]) => v));
-      if (openOnly && !params.status) params.status = OPEN_STATUSES.join(',');
+      if (!params.status) params.status = (openOnly ? OPEN_STATUSES : CLOSED_STATUSES).join(',');
       params.limit = 10;
       const res = await api.get(isAdmin ? '/requests' : '/requests/mine', { params });
       setData({ rows: res.data.data, pagination: res.data.pagination });
@@ -49,18 +51,17 @@ export default function RequestList({ openOnly = false }) {
   };
 
   const title = openOnly ? (isAdmin ? 'Manage Requests' : 'My Requests') : 'Request History';
-  const sub = openOnly ? 'Requests that are still in progress.' : 'Every request ever submitted, including completed and rejected ones.';
+  const sub = openOnly ? 'Requests that are still in progress.' : 'Completed and rejected document requests.';
 
   return (
     <>
-      <div className="page-head"><div><h1>{title}</h1><p className="muted">{sub}</p></div>
-        {!isAdmin && <Link to="/requests/new" className="btn btn-primary">+ New request</Link>}</div>
+      <div className="page-head"><div><h1>{title}</h1><p className="muted">{sub}</p></div></div>
       <Alert msg={msg} onClose={() => setMsg(null)} />
       <div className="card filters">
         {isAdmin && <input placeholder="Search student name or ID" value={f.search} onChange={(e) => set('search', e.target.value)} />}
         <select value={f.status} onChange={(e) => set('status', e.target.value)}>
           <option value="">{openOnly ? 'All open statuses' : 'All statuses'}</option>
-          {(openOnly ? OPEN_STATUSES : STATUSES).map((s) => <option key={s}>{s}</option>)}
+          {(openOnly ? OPEN_STATUSES : CLOSED_STATUSES).map((s) => <option key={s}>{s}</option>)}
         </select>
         <select value={f.document_type_id} onChange={(e) => set('document_type_id', e.target.value)}>
           <option value="">All documents</option>

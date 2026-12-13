@@ -36,7 +36,9 @@ async function listRequests(req, res, forceOwn) {
     where.push(`(CONCAT(u.first_name,' ',u.last_name) LIKE ? OR r.student_id_number LIKE ?)`);
     params.push(`%${search}%`, `%${search}%`);
   }
-  if (status && STATUSES.includes(status)) { where.push('r.status = ?'); params.push(status); }
+  // Accepts one status or a comma-separated list
+  const statuses = String(status || '').split(',').filter((s) => STATUSES.includes(s));
+  if (statuses.length) { where.push(`r.status IN (${statuses.map(() => '?').join(',')})`); params.push(...statuses); }
   if (document_type_id) { where.push('r.document_type_id = ?'); params.push(document_type_id); }
   if (from) { where.push('DATE(r.created_at) >= ?'); params.push(from); }
   if (to) { where.push('DATE(r.created_at) <= ?'); params.push(to); }

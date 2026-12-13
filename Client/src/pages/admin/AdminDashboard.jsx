@@ -21,9 +21,7 @@ export default function AdminDashboard() {
 
   return (
     <>
-      <div className="page-head"><div><h1>Admin Dashboard</h1><p className="muted">Overview of all student document requests.</p></div>
-        <div className="actions"><Link to="/admin/files" className="btn btn-light">Upload files</Link>
-  <Link to="/admin/requests" className="btn btn-primary">Manage requests</Link></div></div>
+      <div className="page-head"><div><h1>Admin Dashboard</h1><p className="muted">Overview of all student document requests.</p></div></div>
       <div className="cards">{cards.map(([l, n]) => <div className="card stat" key={l}><span>{l}</span><strong>{n}</strong></div>)}
         <Link to="/admin/classification" className="card stat link-card"><span>Files awaiting classification review</span><strong>{toReview}</strong></Link></div>
       <div className="card">
