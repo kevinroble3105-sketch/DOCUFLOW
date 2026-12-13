@@ -26,7 +26,7 @@ export default function Dashboard() {
         <Link to="/requests/new" className="btn btn-primary">+ New request</Link>
       </div>
       <div className="cards">{cards.map(([l, n]) => <div className="card stat" key={l}><span>{l}</span><strong>{n}</strong></div>)}</div>
-
+//
       {latest && (
         <div className="card">
           <h2>Latest request: {latest.document_type}</h2>
