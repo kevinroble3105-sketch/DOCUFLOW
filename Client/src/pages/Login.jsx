@@ -26,7 +26,7 @@ export default function Login({ portal = 'student' }) {
       setMsg({ type: 'error', text: errMsg(err) });
     } finally { setBusy(false); }
   };
-
+// 
   return (
     <div className="auth-page">
       <form className="auth-card" onSubmit={submit} noValidate>
