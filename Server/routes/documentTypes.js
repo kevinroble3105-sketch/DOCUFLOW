@@ -10,7 +10,7 @@ const fields = [
   body('requires_upload').optional().isBoolean()
 ];
 const id = param('id').isInt().withMessage('Invalid id.');
-
+//
 router.use(authenticate);
 router.get('/', c.list);
 router.post('/', authorize('admin'), fields, validate, c.create);
